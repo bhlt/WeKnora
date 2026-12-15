@@ -68,3 +68,23 @@
 .t-select-option.t-is-selected:not(.t-is-disabled):not(:has(.t-checkbox)) {
   gap: 8px;
 }
+
+// ---------------------------------------------------------------------------
+// 士海知识库品牌黄（#f2c811）主题：--td-text-color-anti 已改为黑色，用于品牌色
+// 底上的按钮/选中态文字（与官网黄底黑字一致）。但下列组件的文字底不是品牌色
+// 而是深色（灰 13 / 遮罩 / 深色菜单），黑字在其上不可读，需显式恢复白色。
+// ---------------------------------------------------------------------------
+.t-tooltip--default .t-popup__content,
+.t-tooltip--default .t-tooltip__arrow {
+  color: #fff;
+}
+.t-image-viewer__utils,
+.t-image-viewer-preview-image .t-image-viewer__modal-index,
+.t-image-viewer-preview-image .t-image-viewer__modal-icon {
+  color: #fff;
+}
+.t-upload__card-mask > *,
+.t-back-top--theme-dark .t-back-top__inner,
+.t-menu--dark .t-menu__item {
+  color: #fff;
+}

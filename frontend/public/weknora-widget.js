@@ -30,13 +30,22 @@
   var EMBED_SOURCE = 'weknora-embed';
   var POSITIONS = ['bottom-right', 'bottom-left', 'top-right', 'top-left'];
   var DEFAULT_POSITION = 'bottom-right';
-  var DEFAULT_COLOR = '#07C05F';
+  var DEFAULT_COLOR = '#f2c811';
   var DEFAULT_TITLE = 'AI Assistant';
   var DEFAULT_WIDTH = 400;
   var DEFAULT_HEIGHT = 600;
   var MAX_PENDING_QUEUE = 50;
 
   var instance = null;
+
+  // 按背景亮度选择前景色：浅底（如品牌黄 #f2c811）用深色，深底用白色。
+  function onColor(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return '#fff';
+    var n = parseInt(m[1], 16);
+    var lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return lum > 160 ? 'rgba(0,0,0,.82)' : '#fff';
+  }
   var listeners = {};
 
   function normalizePosition(pos) {
@@ -234,7 +243,7 @@
       'font-size:24px',
       'box-shadow:0 4px 16px rgba(0,0,0,.18)',
       'background:' + primaryColor,
-      'color:#fff',
+      'color:' + onColor(primaryColor),
       'opacity:0.92',
       'transition:opacity .2s',
       positionStyles(position, 'launcher'),
