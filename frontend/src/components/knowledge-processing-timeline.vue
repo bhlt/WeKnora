@@ -2756,7 +2756,7 @@ const processConfigLines = computed<string[]>(() => {
   left: 50%;
   transform: translateX(-50%);
   background: var(--td-text-color-primary);
-  color: var(--td-text-color-anti);
+  color: #fff;
   font-size: var(--app-text-xs);
   padding: 4px 8px;
   border-radius: var(--td-radius-default);

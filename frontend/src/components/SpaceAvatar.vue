@@ -47,7 +47,7 @@ const emojiChar = computed(() => {
 
 // 预定义渐变色（与项目绿色主色协调，偏空间/协作感）
 const gradients = [
-  { from: '#07c05f', to: '#059669' },  // 主绿
+  { from: '#b8960c', to: '#8a6d08' },  // 主金（士海品牌黄，深调保证白字可读）
   { from: '#11998e', to: '#38ef7d' },  // 深绿渐变
   { from: '#43e97b', to: '#38f9d7' },  // 绿青
   { from: '#02aab0', to: '#00cdac' },  // 青绿
@@ -177,7 +177,7 @@ const letterStyle = computed(() => {
 .space-avatar-letter {
   position: relative;
   z-index: 1;
-  color: var(--td-text-color-anti);
+  color: #fff;
   font-size: var(--app-text-base);
   font-weight: 600;
   font-family: var(--app-font-family);
