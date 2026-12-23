@@ -170,6 +170,11 @@ COPY --from=builder /root/.duckdb /home/appuser/.duckdb
 COPY --from=builder /app/WeKnora .
 COPY --from=builder /license-bundle/ ./
 
+# COPY preserves source file modes. Normalize baked config/assets so the
+# unprivileged appuser can always read them even if a host file was saved
+# with restrictive permissions (e.g. 0600 after a manual prompt edit).
+RUN chmod -R a+rX /app/config /app/migrations /app/scripts
+
 # Copy and make entrypoint script executable
 COPY --from=builder /app/scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
 
